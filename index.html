@@ -4,19 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>URM - Underdogs Radio Movement</title>
-  <!-- Font da Google Fonts: Rubik Dirt, Teko, Permanent Marker e Share Tech Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Dirt&family=Share+Tech+Mono&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
-  
   <style>
-    :root {
-      --bg-dark: #0d0d0d;
-      --text-white: #f2f2f2;
-      --status-red: #ff2a2a;
-      --status-green: #00ff66;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,13 +15,10 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      /* Sfondo scuro con effetto muro/texture urbana */
-      background-image: 
-        radial-gradient(circle at 50% 45%, rgba(35, 35, 35, 0.4) 0%, rgba(5, 5, 5, 0.95) 100%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 6px);
-      color: var(--text-white);
-      font-family: 'Share Tech Mono', monospace;
+      background-color: #0d0d0d;
+      background-image: radial-gradient(circle at 50% 45%, rgba(35, 35, 35, 0.45) 0%, rgba(5, 5, 5, 0.96) 100%);
+      color: #f2f2f2;
+      font-family: "Share Tech Mono", monospace;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -38,10 +26,8 @@
       align-items: center;
       text-align: center;
       padding: 2.5rem 1.2rem 1.8rem;
-      user-select: none;
     }
 
-    /* --- AREA LOGO IN ALTO --- */
     .header-logo {
       display: flex;
       flex-direction: column;
@@ -49,32 +35,23 @@
       gap: 0.3rem;
     }
 
-    /* Quando avrai il file immagine del logo, decommenta il tag <img> nell'HTML e nascondi .logo-text */
-    .logo-img {
-      max-width: 180px;
-      height: auto;
-      display: none; /* Cambia in 'block' quando inserisci il tuo file logo.png */
-    }
-
     .logo-text {
-      font-family: 'Permanent Marker', cursive;
+      font-family: "Permanent Marker", cursive;
       font-size: 4.2rem;
       line-height: 0.9;
       letter-spacing: -2px;
-      color: var(--text-white);
-      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+      color: #f2f2f2;
       transform: rotate(-2deg);
     }
 
     .tagline {
-      font-family: 'Permanent Marker', cursive;
+      font-family: "Permanent Marker", cursive;
       font-size: 0.85rem;
       letter-spacing: 1px;
       color: #cccccc;
       margin-top: 0.4rem;
     }
 
-    /* --- AREA CENTRALE --- */
     .main-stage {
       display: flex;
       flex-direction: column;
@@ -86,22 +63,207 @@
       gap: 2.2rem;
     }
 
-    /* Scritta principale con Rubik Dirt */
     .slogan-hero {
-      font-family: 'Rubik Dirt', system-ui;
+      font-family: "Rubik Dirt", cursive;
       font-size: clamp(2.5rem, 10vw, 3.6rem);
       line-height: 1.02;
       letter-spacing: 2px;
       font-weight: 400;
       text-transform: uppercase;
-      color: var(--text-white);
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.95);
+      color: #f2f2f2;
     }
 
-    /* --- INDICATORE LIVE ON AIR --- */
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      background: rgba(20, 20, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12
+      background: rgba(20, 20, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+    }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #ff2a2a;
+      box-shadow: 0 0 12px #ff2a2a;
+    }
+
+    .status-pill.is-live .status-dot {
+      background-color: #00ff66;
+      box-shadow: 0 0 14px #00ff66;
+    }
+
+    .status-text {
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      font-weight: bold;
+      color: #e0e0e0;
+    }
+
+    .player-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .play-btn {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a2a2a, #111111);
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 35px rgba(255, 42, 42, 0.35);
+    }
+
+    .play-btn.playing {
+      border-color: rgba(0, 255, 102, 0.45);
+      box-shadow: 0 0 40px rgba(0, 255, 102, 0.4);
+    }
+
+    .icon-play {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 24px 0 24px 42px;
+      border-color: transparent transparent transparent #f2f2f2;
+      margin-left: 8px;
+    }
+
+    .icon-stop {
+      display: none;
+      width: 34px;
+      height: 36px;
+      justify-content: space-between;
+    }
+
+    .icon-stop span {
+      width: 11px;
+      height: 100%;
+      background-color: #f2f2f2;
+      border-radius: 2px;
+    }
+
+    .play-btn.playing .icon-play {
+      display: none;
+    }
+
+    .play-btn.playing .icon-stop {
+      display: flex;
+    }
+
+    .listen-label {
+      font-family: "Teko", sans-serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f2f2f2;
+    }
+
+    .footer-links {
+      width: 100%;
+      max-width: 420px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+
+    .footer-links a {
+      color: #b5b5b5;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .separator {
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-logo">
+    <div class="logo-text">URM</div>
+    <div class="tagline">UNDERDOGS RADIO MOVEMENT</div>
+  </header>
+
+  <main class="main-stage">
+    <h1 class="slogan-hero">NEVER STOP<br>BITING</h1>
+
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot"></span>
+      <span class="status-text" id="statusText">LIVE ON AIR</span>
+    </div>
+
+    <div class="player-wrapper">
+      <button class="play-btn" id="playBtn" aria-label="Ascolta la diretta">
+        <span class="icon-play"></span>
+        <span class="icon-stop"><span></span><span></span></span>
+      </button>
+      <div class="listen-label" id="listenLabel">ASCOLTA LA LIVE</div>
+    </div>
+  </main>
+
+  <footer class="footer-links">
+    <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+    <span class="separator">|</span>
+    <a href="mailto:tuaemail@esempio.it">CONTATTI</a>
+  </footer>
+
+  <audio id="radioStream" preload="none" src="INSERISCI_QUI_IL_TUO_LINK_STREAM_HTTPS"></audio>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const radioStream = document.getElementById("radioStream");
+    const statusPill = document.getElementById("statusPill");
+    const statusText = document.getElementById("statusText");
+    const listenLabel = document.getElementById("listenLabel");
+
+    let isPlaying = false;
+
+    playBtn.addEventListener("click", function () {
+      const streamUrl = radioStream.getAttribute("src");
+      if (!streamUrl || streamUrl === "INSERISCI_QUI_IL_TUO_LINK_STREAM_HTTPS") {
+        alert("Inserisci prima il tuo link HTTPS dello stream audio nel file index.html.");
+        return;
+      }
+
+      if (!isPlaying) {
+        listenLabel.textContent = "CONNESSIONE...";
+        radioStream.play().then(function () {
+          isPlaying = true;
+          playBtn.classList.add("playing");
+          statusPill.classList.add("is-live");
+          statusText.textContent = "IN ASCOLTO LIVE";
+          listenLabel.textContent = "STOP STREAM";
+        }).catch(function () {
+          listenLabel.textContent = "OFFLINE / RIPROVA";
+          statusPill.classList.remove("is-live");
+        });
+      } else {
+        radioStream.pause();
+        radioStream.src = "";
+        radioStream.src = streamUrl;
+        isPlaying = false;
+        playBtn.classList.remove("playing");
+        statusPill.classList.remove("is-live");
+        statusText.textContent = "LIVE ON AIR";
+        listenLabel.textContent = "ASCOLTA LA LIVE";
+      }
+    });
+  </script>
+</body>
+</html>
