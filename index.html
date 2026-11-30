@@ -213,25 +213,18 @@
       color: var(--text-white);
     }
 
-    /* --- FOOTER MINIMALE (SOCIAL + FUTURO MAGAZINE) --- */
+    /* --- FOOTER MINIMALE (SOLO INSTAGRAM E CONTATTI) --- */
     .footer-links {
       width: 100%;
       max-width: 420px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 1.2rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-    }
-
-    .links-row {
-      display: flex;
       justify-content: center;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
     }
 
     .footer-links a {
@@ -247,12 +240,6 @@
 
     .separator {
       color: #444;
-    }
-
-    /* Link futuro (puoi nasconderlo finché non sei pronto aggiungendo style="display:none") */
-    .future-hub {
-      font-size: 0.78rem;
-      color: #777;
     }
   </style>
 </head>
@@ -288,24 +275,11 @@
     </div>
   </main>
 
-  <!-- 3. SEZIONE IN BASSO (SOCIAL + PREDISPOSIZIONE FUTURO SITO/ARTISTI/GALLERIA) -->
+  <!-- 3. SEZIONE IN BASSO (SOLO INSTAGRAM E CONTATTI) -->
   <footer class="footer-links">
-    <div class="links-row">
-      <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
-      <span class="separator">|</span>
-      <a href="https://facebook.com" target="_blank" rel="noopener">FACEBOOK</a>
-      <span class="separator">|</span>
-      <a href="mailto:tuaemail@esempio.it">CONTATTI</a>
-    </div>
-    
-    <!-- Sezione futura per Articoli, Galleria e Artisti -->
-    <div class="links-row future-hub">
-      <a href="#magazine">ARTICOLI</a>
-      <span class="separator">·</span>
-      <a href="#artisti">ARTISTI</a>
-      <span class="separator">·</span>
-      <a href="#galleria">GALLERIA</a>
-    </div>
+    <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+    <span class="separator">|</span>
+    <a href="mailto:tuaemail@esempio.it">CONTATTI</a>
   </footer>
 
   <!-- ELEMENTO AUDIO NASCOSTO -->
